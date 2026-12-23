@@ -72,6 +72,13 @@ class RouteResolver {
     return constructor ?? classElement.constructors.first;
   }
 
+  // Empty for the unnamed constructor. `displayName` includes the class name,
+  // which the builders add themselves.
+  String _constructorName(ExecutableElement constructor) {
+    final name = constructor.name ?? '';
+    return name == 'new' ? '' : name;
+  }
+
   RouteConfig _resolveRoute(
     ClassElement classElement,
     DartObject flutterRouteAnnotation,
@@ -130,7 +137,7 @@ class RouteResolver {
     return RouteConfig(
       routeWidget: _typeResolver.resolveType(classElement.thisType),
       returnType: importableReturnType,
-      constructorName: constructor.displayName,
+      constructorName: _constructorName(constructor),
       parameters: parameters,
       guards: guards,
       routeName: routeName,
