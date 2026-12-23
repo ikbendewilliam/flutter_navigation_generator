@@ -1,3 +1,8 @@
+## 2.2.6 (2026-12-23)
+- Support analyzer up to 14 and build 5
+- Fixed a route with a named `@flutterRouteConstructor` generating code that doesn't compile (`Page.Page.named()`)
+- Fixed the same for unnamed constructors (`Page.Page.new()`) with analyzer 14.4.0 and newer
+
 ## 2.2.5 (2026-04-22)
 - Analyzer dependency updated to 11.0.0
 
